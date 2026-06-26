@@ -35,9 +35,9 @@ if ($_SESSION['renta_cliente_id'] != null && count($_SESSION['renta_carrito_peli
     $paso_actual = 3; // Ya hay cliente y películas, y el cajero dio clic en "Cobrar"
 }
 
-// ==============================================================
-// CONSULTAS A LA BASE DE DATOS PARA LLENAR LA INTERFAZ
-// ==============================================================
+// ================================
+//      Consultas SQL UI
+// ================================
 
 // Traer clientes ordenados alfabéticamente para el Paso 1
 $sql_clientes = "SELECT id_cliente, nombre_cliente FROM clientes ORDER BY nombre_cliente ASC";
@@ -46,6 +46,25 @@ $res_clientes = $conexion->query($sql_clientes);
 // Traer películas ordenadas alfabéticamente para el Paso 2
 $sql_peliculas = "SELECT id_peli, nombre_peli, year_peli, categoria, precio FROM peliculas ORDER BY nombre_peli ASC";
 $res_peliculas = $conexion->query($sql_peliculas);
+
+$pelis_pendientes_cliente = [];
+
+if ($_SESSION['renta_cliente_id'] != null) {
+    $id_cliente_actual = $_SESSION['renta_cliente_id'];
+    // Buscamos qué películas (id_peli) están vinculadas a este cliente y siguen 'Pendientes'
+    $sql_pendientes = "SELECT d.id_peli 
+                       FROM tb_renta_detalles d 
+                       JOIN tb_rentanew r ON d.id_renta = r.id_renta 
+                       WHERE r.id_cliente = $id_cliente_actual AND d.estado_peli = 'Pendiente'";
+                       
+    $res_pendientes = $conexion->query($sql_pendientes);
+    
+    if ($res_pendientes && $res_pendientes->num_rows > 0) {
+        while ($row = $res_pendientes->fetch_assoc()) {
+            $pelis_pendientes_cliente[] = $row['id_peli'];
+        }
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -209,8 +228,11 @@ $res_peliculas = $conexion->query($sql_peliculas);
                                 <?php
                                 if ($res_peliculas && $res_peliculas->num_rows > 0) {
                                     while ($peli = $res_peliculas->fetch_assoc()) {
-                                        // Validar si la película ya está en el carrito para cambiar el botón
+                                        // 1. Validar si la película ya está en el carrito temporal
                                         $en_carrito = in_array($peli['id_peli'], $_SESSION['renta_carrito_pelis']);
+                                        
+                                        // 2. NUEVO: Validar si el cliente ya tiene esta película rentada en su casa
+                                        $ya_rentada = in_array($peli['id_peli'], $pelis_pendientes_cliente);
                                         
                                         echo "<tr>";
                                         echo "<td class='col-title'><strong>" . $peli['nombre_peli'] . "</strong></td>";
@@ -219,9 +241,15 @@ $res_peliculas = $conexion->query($sql_peliculas);
                                         echo "<td class='col-price'>$" . number_format((float)$peli['precio'], 2, '.', '') . "</td>";
                                         echo "<td>";
                                         
-                                        if ($en_carrito) {
-                                            echo "<span style='color: #2ecc71; font-weight: bold;'><span class='material-symbols-outlined' style='vertical-align: middle; font-size: 18px;'>check_circle</span> Agregada</span>";
+                                        // 3. Lógica de botones
+                                        if ($ya_rentada) {
+                                            // Si la tiene en casa, mostramos advertencia y no dejamos rentar
+                                            echo "<span style='color: #e67e22; font-weight: bold; font-size: 13px;'><span class='material-symbols-outlined' style='vertical-align: middle; font-size: 18px;'>warning</span> En préstamo</span>";
+                                        } elseif ($en_carrito) {
+                                            // Si ya la agregó al carrito actual
+                                            echo "<span style='color: #2ecc71; font-weight: bold; font-size: 13px;'><span class='material-symbols-outlined' style='vertical-align: middle; font-size: 18px;'>check_circle</span> Agregada</span>";
                                         } else {
+                                            // Si está libre para rentar
                                             echo "<form action='procesar_renta_temp.php' method='POST' style='margin:0;'>
                                                     <input type='hidden' name='accion' value='agregar_peli'>
                                                     <input type='hidden' name='id_peli' value='" . $peli['id_peli'] . "'>
