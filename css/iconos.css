@@ -1,0 +1,27 @@
+/* 1. Registramos la fuente descargada de Google en el sistema local */
+@font-face {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    /* Entramos a la carpeta noseqes para encontrar tu archivo iconos.woff2 */
+    src: url('noseqes/iconos.woff2') format('woff2');
+}
+
+/* 2. Creamos la clase que le dice a las etiquetas cómo renderizar los iconos */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    /* Tamaño base del icono */
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}

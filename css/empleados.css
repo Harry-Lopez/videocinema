@@ -1,0 +1,366 @@
+/* ==========================================================================
+   ESTILOS DE ARQUITECTURA EXCLUSIVOS PARA EL MÓDULO DE EMPLEADOS
+   ========================================================================== */
+
+@import url('inventario.css'); /* Heredamos la base estructural de contenedores, tablas y sidebar */
+
+/* Alertas y enmascarados de seguridad */
+.text-muted-unauth {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-style: italic;
+    background-color: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.pass-hidden {
+    color: #94a3b8;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* Burbuja estética del contador mensual de ventas */
+.sales-counter-bubble {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 30px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.counter-number {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #2ecc71; /* Resaltado en verde éxito para motivar la métrica */
+}
+
+.sales-counter-bubble small {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: #9ca3af;
+    letter-spacing: 0.5px;
+    margin-top: -2px;
+}
+
+/* Tarjeta de validación de contraseña de Gerente dentro del Modal */
+.auth-manager-card {
+    background-color: #fff9db;
+    border: 1px solid #fab005;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auth-manager-card.edit-card {
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+}
+
+.icon-lock {
+    font-size: 2.2rem !important;
+    color: #f59f00;
+}
+
+.auth-manager-card.edit-card .icon-lock {
+    color: #4f46e5;
+}
+
+.auth-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.auth-text label {
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 0.88rem;
+}
+
+.auth-text input[type="password"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: #ffffff;
+}
+
+/* Bloques estéticos secundarios para credenciales */
+.system-credentials-block {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #475569;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.sub-info {
+    color: #64748b;
+    display: block;
+    margin-top: 2px;
+}
+
+.badge-puesto {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+}
+
+/* --- CORRECCIÓN DE MODALES (EVITA QUE SE CORTEN) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none; /* Se activa con la clase .active */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px; /* Espacio de seguridad para pantallas chicas */
+}
+
+.modal-overlay.active {
+    display: flex; /* Centra perfectamente el modal en pantalla */
+}
+
+/* Modal Grande (Registrar / Editar) */
+.modal-box.big-modal {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh; /* No permite que el modal sea más alto que la pantalla */
+    overflow-y: auto; /* Activa la barra de desplazamiento interna si es necesario */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Modal Pequeño (Candado de Seguridad) */
+.modal-box-auth {
+    background: white;
+    width: 100%;
+    max-width: 400px; /* Evita que se estire a lo ancho de la pantalla */
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-sizing: border-box;
+}
+
+/* Ajustes del formulario interno para asegurar espacio */
+.modal-form {
+    padding: 20px;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+}/* ==========================================================
+   DISEÑO PROFESIONAL REPARADO - MÓDULO EMPLEADOS (CINECLIC)
+   ========================================================== */
+
+/* Estilos de la tabla de empleados */
+.pass-mask { color: #94a3b8; letter-spacing: 2px; font-weight: bold; }
+.no-auth { color: #cbd5e1; font-style: italic; font-size: 0.85rem; }
+.badge-puesto {
+    background: #e0f2fe; color: #0369a1;
+    padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 0.8rem;
+}
+
+/* Burbuja de ventas mensual (El diseño original que te gustó) */
+.sales-bubble {
+    background: #1e293b; color: white;
+    padding: 5px 12px; border-radius: 20px;
+    display: inline-flex; flex-direction: column; align-items: center;
+    min-width: 70px;
+}
+.sales-bubble span { color: #2ecc71; font-weight: 800; font-size: 1rem; }
+.sales-bubble small { font-size: 0.6rem; text-transform: uppercase; color: #94a3b8; }
+
+/* --- CONTENEDOR GLOBAL DE MODALES (FIXED PARA QUE DEJE HACER SCROLL) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6); /* Fondo oscuro elegante */
+    backdrop-filter: blur(4px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+/* --- DISEÑO DEL "SECURITY GATE" (CANDADO DE SEGURIDAD) --- */
+.modal-box-auth {
+    background: white; 
+    width: 100%;
+    max-width: 380px; 
+    padding: 30px;
+    border-radius: 16px; 
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: scaleUp 0.3s ease;
+    box-sizing: border-box;
+}
+
+.icon-shield {
+    font-size: 3.5rem !important; color: #f59e0b;
+    background: #fffbeb; padding: 15px; border-radius: 50%;
+    margin-bottom: 15px; display: inline-block;
+}
+
+.auth-header h3 { margin: 10px 0; color: #1e293b; font-size: 1.4rem; font-family: sans-serif; }
+.auth-header p { color: #64748b; font-size: 0.9rem; margin-bottom: 20px; line-height: 1.4; }
+
+.auth-form input[type="password"] {
+    width: 100%; padding: 12px; border: 2px solid #e2e8f0;
+    border-radius: 10px; text-align: center; font-size: 1.1rem;
+    outline: none; transition: border-color 0.3s;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+.auth-form input:focus { border-color: #f59e0b; }
+
+.btn-confirmar-auth {
+    background: #f59e0b; color: white; border: none;
+    padding: 10px 24px; border-radius: 8px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+}
+.btn-confirmar-auth:hover { background: #d97706; }
+
+/* --- DISEÑO DEL FORMULARIO GRANDE (REGISTRAR / EDITAR) --- */
+.modal-box.big-modal {
+    background: white; 
+    width: 100%;
+    max-width: 580px; 
+    max-height: 90vh; /* Ocupa máximo el 90% del alto de tu pantalla */
+    overflow-y: auto; /* ¡ACTIVA EL SCROLL INTERNO PARA QUE VEAS LOS BOTONES! */
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: scaleUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.modal-header h3 { margin: 0; color: #1e293b; font-size: 1.3rem; }
+.btn-close { cursor: pointer; color: #94a3b8; transition: color 0.2s; }
+.btn-close:hover { color: #64748b; }
+
+.modal-form {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label { font-size: 0.85rem; font-weight: 600; color: #475569; }
+.form-group input, .form-group select {
+    padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-size: 0.95rem; color: #1e293b; outline: none; transition: border-color 0.2s;
+}
+.form-group input:focus { border-color: #3b82f6; }
+
+/* Estructura en rejillas para que no ocupe tanto espacio vertical */
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.credenciales-box {
+    margin-top: 10px; padding: 16px;
+    background: #f8fafc; border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+}
+.credenciales-box p {
+    font-size: 0.8rem; font-weight: 700; color: #64748b;
+    text-transform: uppercase; margin: 0 0 12px 0; letter-spacing: 0.5px;
+}
+
+/* Footer fijo abajo dentro del modal */
+.modal-footer {
+    padding: 16px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+.btn-cancelar {
+    background: white; border: 1px solid #cbd5e1; color: #64748b;
+    padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer;
+}
+.btn-cancelar:hover { background: #f1f5f9; color: #334155; }
+
+.btn-guardar {
+    background: #27ae60; color: white; border: none;
+    padding: 10px 24px; border-radius: 8px; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-guardar:hover { background: #219150; }
+
+.btn-añadir-link {
+    background: #27ae60; color: white; text-decoration: none;
+    padding: 10px 20px; border-radius: 8px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s;
+}
+.btn-añadir-link:hover { background: #219150; }
+
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

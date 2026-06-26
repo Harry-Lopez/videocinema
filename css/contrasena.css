@@ -1,0 +1,92 @@
+/* Configuraciones generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    padding: 40px;
+}
+
+.boton { 
+            background-color: #1a2a3a; 
+            color: white; 
+            padding: 15px 25px; 
+            text-decoration: none; 
+            border-radius: 5px;
+            display: inline-block;
+            margin: 10px;
+            /*font-size: 20px;*/
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #1a2a3a;
+        }
+
+/* Estilo para el contenedor del formulario */
+.contenedor-form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 50%;
+    max-width: 400px;
+    border-top: 6px solid #1a2a3a;
+}
+
+h1, h2 {
+    color: #1d2f41;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Estilo de los inputs */
+.grupo-input {
+    margin-bottom: 15px;
+    color: #1a2a3a;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #1a2a3a;
+}
+
+/* Botones */
+.btn-guardar {
+    width: 100%;
+    padding: 12px;
+    background-color: #1a2a3a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-guardar:hover {
+    background-color: #1a2a3a;
+}

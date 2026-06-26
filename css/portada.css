@@ -1,0 +1,267 @@
+/* --- Estilos Base e Identidad Visual Continua --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth; /* Hace que el salto entre secciones sea fluido */
+}
+
+body {
+    background-color: #ffffff;
+    color: #333333;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* --- Barra de Navegación (Navbar) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: #1a2a3a; /* Mismo azul oscuro corporativo */
+    color: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .logo h2 {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #b8c7ce;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+}
+
+/* Botón Destacado: Acceso Personal */
+.nav-links .btn-login {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #3498db; /* Azul brillante */
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links .btn-login:hover {
+    background-color: #2980b9;
+}
+
+/* --- Sección Hero (Presentación Principal) --- */
+.hero-section {
+    background: linear-gradient(#1a2a3ad9, rgba(20, 32, 44, 0.9)), 
+    url('../img/butacas_personas.jpeg') no-repeat center center/cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    color: #ffffff;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #ecf0f1;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #ffffff;
+    color: #1a2a3a;
+}
+
+/* --- Sección Sobre Nosotros --- */
+.about-section {
+    padding: 8px 50px 80px 50px;
+    background-color: #f4f6f9; /* Mismo fondo gris del dashboard */
+}
+
+.section-title {
+    text-align: center;
+    margin: 60px 0 40px 0;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.section-title .underline {
+    width: 65px;
+    height: 4px;
+    background-color: #3498db;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-card {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-card .icon-blue {
+    font-size: 3rem;
+    color: #3498db;
+    background-color: #e8f4fd;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.about-card h3 {
+    font-size: 1.3rem;
+    color: #1a2a3a;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    font-size: 0.95rem;
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+/* --- Sección de Contacto & Footer --- */
+.footer-section {
+    background-color: #14202c; /* Tono de azul un poco más oscuro para el cierre */
+    color: #ffffff;
+    padding: 60px 50px 20px 50px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+}
+
+.footer-info h3, .footer-details h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.footer-info p {
+    color: #b8c7ce;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.footer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.contact-item span {
+    color: #3498db;
+}
+
+.contact-item p {
+    font-size: 0.95rem;
+    color: #b8c7ce;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #2c3d50;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+    .nav-links a:not(.btn-login) {
+        display: none; /* Escondemos los links sencillos en móviles para simplificar el entregable */
+    }
+    .hero-section {
+        padding: 0 20px;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .about-section, .footer-section {
+        padding: 40px 20px;
+    }
+}

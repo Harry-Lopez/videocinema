@@ -1,0 +1,904 @@
+/* --- Estilos Generales y Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Barra Lateral (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    background-color: #1a2a3a;
+    color: #ecf0f1;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 999;
+}
+
+.sidebar .logo {
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #14202c;
+}
+
+.sidebar .logo h2 {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.sidebar .menu {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.sidebar .menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    color: #b8c7ce;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar .menu a:hover, .sidebar .menu a.active {
+    background-color: #2c3d50;
+    color: #fff;
+    border-left: 4px solid #3498db;
+    padding-left: 16px;
+}
+
+/* --- ELIMINADO: .close-sidebar ya no existe --- */
+
+/* Nueva capa transparente protectora (invisible al ojo, pero bloquea acciones) */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0); /* Totalmente transparente para mantener la estética limpia */
+    z-index: 998; /* Un nivel abajo de la sidebar (999) pero arriba de todo el contenido */
+}
+
+.sidebar-overlay.active {
+    display: block; /* Se activa solo cuando el menú está abierto */
+}
+
+/* --- RESPONSIVO: TABLETAS --- */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header {
+        padding: 10px 15px;
+        margin: -15px -15px 0 -15px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .sidebar {
+        left: -260px;
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+    
+    /* El resto de código innecesario de la cruz fue completamente depurado */
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    flex: 1;
+    padding: 20px 30px;
+    margin-left: 260px;
+}
+
+/* --- DISEÑO DEL HEADER PRINCIPAL --- */
+.header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e3e7eb;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+}
+
+.menu-toggle {
+    font-size: 1.6rem;
+    color: #1a2a3a;
+    cursor: pointer;
+    transition: color 0.3s;
+    display: none; 
+}
+
+.menu-toggle:hover {
+    color: #3498db;
+}
+
+/* --- BARRA DE BÚSQUEDA ADAPTABLE --- */
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff; 
+    padding: 8px 15px;
+    border-radius: 8px;
+    width: 100%;          /* NUEVO: Toma el espacio disponible */
+    max-width: 300px;    /* NUEVO: Pero que no mida más de 300px en pantallas grandes */
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.search-bar span {
+    color: #7f8c8d;
+    margin-right: 8px;
+    font-size: 1.3rem;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #1a2a3a;
+}
+
+.search-bar:focus-within {
+    background-color: #ffffff;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+/* --- DETALLES DEL EMPLEADO --- */
+.user-info-box {
+    display: flex;
+    align-items: center;
+    background-color: transparent;
+    padding: 4px 8px;
+    gap: 12px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f6f9;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.user-avatar span {
+    font-size: 1.4rem;
+    color: #1a2a3a; 
+    display: block;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column; 
+    text-align: left;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 700; 
+    color: #1a2a3a;   
+    line-height: 1.2;
+}
+
+.user-role {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #3498db; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+/* --- SECCIÓN TABLA --- */
+.table-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.table-section h3 {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #7f8c8d;
+    padding: 12px 10px;
+    font-weight: 600;
+    border-bottom: 2px solid #edf2f7;
+}
+
+td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf2f7;
+    color: #4a5568;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.badge-time {
+    background-color: #eafaf1;
+    color: #2ecc71;
+}
+
+/* --- BLOQUE TITULO DE SECCIÓN Y BOTÓN AÑADIR --- */
+.inventory-headline-block {
+    margin-top: 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 25px;
+}
+
+.inventory-headline-block .headline-text h2 {
+    color: #2c3e50; 
+    font-size: 1.6rem; 
+    font-weight: 600;
+}
+
+.inventory-headline-block .headline-text p {
+    color: #7f8c8d; 
+    font-size: 0.9rem;
+}
+
+.btn-añadir {
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    background-color: #3498db; 
+    color: white; 
+    border: none; 
+    padding: 10px 18px; 
+    border-radius: 8px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-añadir:hover {
+    background-color: #2980b9;
+}
+
+.btn-añadir:active {
+    transform: scale(0.98);
+}
+
+.btn-añadir span {
+    font-size: 1.2rem;
+}
+
+.table-section td.col-id { color: #7f8c8d; }
+.table-section td.col-title { font-weight: 600; color: #1a2a3a; }
+.table-section td.col-price { font-weight: 600; color: #27ae60; }
+
+.table-empty-msg {
+    text-align: center; 
+    color: #95a5a6; 
+    padding: 30px !important;
+    font-size: 0.95rem;
+}
+
+/* --- DISEÑO DE LA VENTANA MODAL (NUEVA PELÍCULA) --- */
+
+/* Fondo oscuro sutil detrás del modal */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4); /* Capa oscura semitransparente */
+    z-index: 1000; /* Por encima de la sidebar */
+}
+
+/* La tarjeta blanca contenedora */
+.modal-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 500px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1001; /* Arriba del fondo oscuro */
+    transition: all 0.3s ease;
+}
+
+/* Clases activas controladas por JS */
+.modal-overlay.active, .modal-box.active {
+    display: block;
+}
+
+/* Efecto de animación suave al aparecer */
+.modal-box.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Encabezado del modal */
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: #1a2a3a;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.btn-cerrar-modal {
+    color: #7f8c8d;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-cerrar-modal:hover {
+    color: #e74c3c;
+}
+
+/* Cuerpo del formulario */
+.modal-form {
+    padding: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 6px;
+}
+
+/* Inputs, Selects y Textareas unificados */
+.form-group input, .form-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #333;
+    outline: none;
+    background-color: #fff;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Layout en cuadrícula para poner 2 inputs juntos */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Pie del modal con los botones de acción */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #edf2f7;
+}
+
+.btn-cancelar {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-cancelar:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-guardar {
+    background-color: #27ae60; /* Verde éxito para guardar */
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-guardar:hover {
+    background-color: #219653;
+}
+
+/* --- BOTONES DE LA COLUMNA DE ACCIONES --- */
+
+/* La celda ahora se comporta normal, alineando el texto verticalmente al centro */
+.table-section table td {
+    vertical-align: middle; 
+}
+
+/* El contenedor interno es el que ahora alinea los iconos de forma horizontal */
+.actions-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: flex-start; /* Los alinea al inicio de la celda */
+    height: 100%;
+}
+
+.btn-action-edit, .btn-action-delete {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, transform 0.1s;
+}
+
+/* Estilo Editar (Azul) */
+.btn-action-edit {
+    color: #3498db;
+}
+.btn-action-edit:hover {
+    color: #1f6fa2;
+    transform: scale(1.15);
+}
+
+/* Estilo Eliminar (Rojo) */
+.btn-action-delete {
+    color: #e74c3c;
+}
+.btn-action-delete:hover {
+    color: #c0392b;
+    transform: scale(1.15);
+}
+
+.btn-action-edit span, .btn-action-delete span {
+    font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   NUEVOS ESTILOS INDEPENDIENTES PARA NOTIFICACIONES Y MODALES UNIFICADOS
+   ========================================================================== */
+
+/* Alerta flotante automática estilo Toast */
+.toast-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background-color: #2ecc71; /* Verde esmeralda profesional */
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+    font-weight: 600;
+    font-size: 0.95rem;
+    z-index: 3000;
+    animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(110%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Manejo estructural de las ventanas emergentes (Modales) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 1500;
+}
+
+.modal-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: 90%;
+    max-width: 500px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    z-index: 1600;
+    transition: transform 0.25s ease;
+}
+
+/* Despliegue visual controlado */
+.modal-overlay.active, .modal-box.active {
+    display: block;
+}
+
+.modal-box.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #edf2f7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    color: #1a2a3a;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.btn-cerrar-modal {
+    color: #a0aec0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-cerrar-modal:hover {
+    color: #e53e3e;
+}
+
+.modal-form {
+    padding: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 6px;
+}
+
+.form-group input, .form-group select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #2d3748;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #edf2f7;
+}
+
+.btn-cancelar {
+    background-color: #f7fafc;
+    color: #4a5568;
+    border: 1px solid #e2e8f0;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-cancelar:hover {
+    background-color: #edf2f7;
+}
+
+.btn-guardar {
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-guardar:hover {
+    background-color: #27ae60;
+}
+
+/* Alineación milimétrica para celdas de acciones */
+.table-section table td {
+    vertical-align: middle; 
+}
+
+.actions-container {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    height: 100%;
+}
+
+.btn-action-edit { color: #3498db; text-decoration: none; display: inline-flex; }
+.btn-action-edit:hover { color: #2980b9; transform: scale(1.12); }
+.btn-action-delete { color: #e74c3c; text-decoration: none; display: inline-flex; }
+.btn-action-delete:hover { color: #c0392b; transform: scale(1.12); }
+.actions-container span { font-size: 1.25rem; transition: transform 0.15s; }
+
+/* ==========================================================================
+   DISEÑO PREMIUM MEJORADO: MODAL FLOTANTE DE ELIMINACIÓN
+   ========================================================================== */
+
+/* Contenedor principal del modal de borrado */
+#modalBoxDelete {
+    max-width: 420px;
+    padding: 30px 24px;
+    text-align: center; /* Centra todo el contenido visual de forma limpia */
+    border-radius: 16px; /* Bordes más suaves y modernos */
+    background-color: #ffffff;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* Encabezado con icono de advertencia destacado */
+.modal-header-delete {
+    display: flex;
+    flex-direction: column; /* Icono arriba, título abajo */
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 0 10px 0;
+}
+
+/* Icono de advertencia en color carmín/alerta */
+.icon-alert-modal {
+    color: #e74c3c;
+    font-size: 3.2rem !important; /* Más grande e imponente */
+    background-color: #fdf2f0; /* Círculo de fondo suave para que resalte */
+    padding: 12px;
+    border-radius: 50%;
+    display: inline-flex;
+}
+
+/* Título de la acción */
+.modal-header-delete h3 {
+    color: #1a252f;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 5px 0 0 0;
+}
+
+/* Cuerpo del mensaje con espaciado correcto */
+.modal-body-delete {
+    padding: 10px 10px 20px 10px;
+    color: #5a6c7d;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Resalte del título de la película a borrar */
+.modal-body-delete strong {
+    color: #e74c3c; /* Muestra el nombre en rojo para denotar peligro */
+    background-color: #fdf2f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Subtexto de advertencia irreversible */
+.text-warning-sub {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-top: 12px;
+    display: block;
+    font-style: normal;
+}
+
+/* Contenedor de botones en paralelo */
+#modalBoxDelete .modal-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide el espacio exactamente a la mitad */
+    gap: 12px;
+    padding-top: 15px;
+    margin-top: 5px;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Botón "No, Cancelar" con estilo sutil */
+#modalBoxDelete .btn-cancelar {
+    background-color: #f8fafc;
+    color: #64748b;
+    border: 1px solid #cbd5e1;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#modalBoxDelete .btn-cancelar:hover {
+    background-color: #f1f5f9;
+    color: #334155;
+    border-color: #94a3b8;
+}
+
+/* Botón "Sí, Eliminar" convertido en un verdadero botón de acción destructiva */
+.btn-confirmar-delete {
+    background-color: #e74c3c;
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none; /* Elimina la línea azul inferior de enlace */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+    cursor: pointer;
+}
+
+.btn-confirmar-delete:hover {
+    background-color: #c0392b;
+    box-shadow: 0 4px 16px rgba(192, 57, 43, 0.3);
+}
+
+.btn-confirmar-delete:active {
+    transform: scale(0.98); /* Pequeño efecto de hundimiento al hacer clic */
+}
+/* --- RESPONSIVO: PC MAXIMIZADO --- */
+@media (min-width: 1025px) {
+    .menu-toggle {
+        display: none !important;
+    }
+}
+
+/* --- RESPONSIVO: TABLETAS --- */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header {
+        padding: 10px 15px;
+        margin: -15px -15px 0 -15px;
+    }
+
+    .menu-toggle {
+        display: block; /* Muestra el botón hamburguesa */
+    }
+
+    .sidebar {
+        left: -260px; /* Esconde la barra lateral a la izquierda */
+        transition: left 0.3s ease;
+    }
+
+    .sidebar.open {
+        left: 0; /* Al añadir la clase .open con JS, la barra se desliza */
+    }
+
+    .close-sidebar {
+        display: block; /* Muestra la cruz para cerrar en móviles */
+        align-self: flex-end;
+        margin: 15px 15px 0 0;
+        cursor: pointer;
+        color: #b8c7ce;
+        font-size: 1.8rem;
+    }
+    
+    .close-sidebar:hover {
+        color: #ffffff;
+    }
+}
+
+/* --- RESPONSIVO: CELULARES --- */
+@media (max-width: 768px) {
+    .search-bar {
+        max-width: 200px;
+    }
+
+    .user-role {
+        display: none;
+    }
+    
+    .inventory-headline-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
